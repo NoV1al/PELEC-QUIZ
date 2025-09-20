@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Commerce — Curated Goods</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg-1: #fdfaf5;       
+      --bg-2: #f7f1e7;      
+      --navy: #4a3422;       
+      --accent: #d4a373;     
+      --muted: #7a6f63;      
+      --glass: rgba(255,255,255,0.65);
+      --card-shadow: 0 10px 30px rgba(90,70,50,0.12);
+      --radius: 14px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body {
+      margin: 0;
+      font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(135deg,var(--bg-1), var(--bg-2));
+      color: #3d2b1f;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+    }
+
+    /* top and bot */
+    header {
+      background: linear-gradient(90deg,var(--navy), #3c2a1a 60%);
+      color: white;
+      padding: 1.25rem 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 6px 18px rgba(40,28,18,0.18);
+    }
+    .nav-inner{
+      max-width:1100px;
+      margin:0 auto;
+      display:flex;
+      align-items:center;
+      gap:1rem;
+      justify-content:space-between;
+    }
+    .brand {
+      display:flex;
+      gap:.75rem;
+      align-items:center;
+      font-weight:600;
+      letter-spacing:.2px;
+    }
+    .logo-mark {
+      width:42px;
+      height:42px;
+      border-radius:8px;
+      background: linear-gradient(135deg,var(--accent), #e7c8a0);
+      display:inline-grid;
+      place-items:center;
+      color:white;
+      font-weight:700;
+      font-family: "Playfair Display", serif;
+      box-shadow: 0 6px 14px rgba(200,150,100,0.2);
+    }
+    nav .nav-actions{
+      display:flex;
+      gap:.75rem;
+      align-items:center;
+    }
+    .cta {
+      background:transparent;
+      border:1px solid rgba(255,255,255,0.2);
+      color:white;
+      padding:.5rem .9rem;
+      border-radius:8px;
+      text-decoration:none;
+      font-weight:600;
+      transition:all .18s ease;
+      backdrop-filter: blur(3px);
+    }
+    .cta:hover{ transform:translateY(-2px); box-shadow: 0 8px 20px rgba(50,35,20,0.14) }
+
+    /* orig page */
+    .hero{
+      max-width:1200px;
+      margin:2rem auto 1rem;
+      padding:1.25rem;
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:1rem;
+    }
+    .hero-card{
+      background: linear-gradient(180deg, rgba(255,255,255,0.75), rgba(255,255,255,0.55));
+      border-radius:18px;
+      padding:2rem;
+      box-shadow: var(--card-shadow);
+      display:flex;
+      gap:1.5rem;
+      align-items:center;
+      overflow:hidden;
+      backdrop-filter: blur(6px) saturate(120%);
+    }
+    .hero-left{ flex:1; }
+    .hero h1{
+      margin:0;
+      font-family:"Playfair Display", serif;
+      font-size:2.1rem;
+      color:var(--navy);
+      letter-spacing:.2px;
+    }
+    .hero p.lead{
+      margin:.5rem 0 1rem;
+      color:var(--muted);
+      max-width:60ch;
+    }
+    .hero .search-cta{
+      display:flex;
+      gap:.75rem;
+      align-items:center;
+      margin-top:.5rem;
+    }
+    .search{
+      display:flex;
+      align-items:center;
+      background:white;
+      border-radius:999px;
+      padding:.5rem .6rem;
+      gap:.6rem;
+      box-shadow: 0 6px 18px rgba(80,60,40,0.08);
+      width:100%;
+      max-width:520px;
+    }
+    .search input{
+      border:0;
+      outline:0;
+      padding:.45rem .5rem;
+      font-size:0.95rem;
+      flex:1;
+      background:transparent;
+    }
+    .btn-primary{
+      background: linear-gradient(90deg,var(--accent), #e7c8a0);
+      border:0;
+      color:white;
+      padding:.55rem .9rem;
+      border-radius:10px;
+      font-weight:600;
+      cursor:pointer;
+      box-shadow: 0 10px 24px rgba(200,150,100,0.2);
+    }
+
+    /* items */
+    .container{
+      max-width:1100px;
+      margin:1.25rem auto;
+      padding:0 1rem 2.5rem;
+    }
+    .section-title{
+      display:flex;
+      align-items:end;
+      justify-content:space-between;
+      gap:1rem;
+      margin-bottom:.85rem;
+    }
+    .section-title h2{
+      margin:0;
+      font-family:"Playfair Display", serif;
+      font-size:1.35rem;
+      color:var(--navy);
+    }
+    .product-grid{
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap:1rem;
+    }
+
+    .product-tile{
+      background: linear-gradient(180deg, rgba(255,255,255,0.75), rgba(255,255,255,0.55));
+      border-radius:16px;
+      padding:0.9rem;
+      box-shadow: var(--card-shadow);
+      overflow:hidden;
+      transition: transform .16s ease, box-shadow .16s ease;
+      display:flex;
+      flex-direction:column;
+      gap:.8rem;
+      min-height: 220px;
+      justify-content:space-between;
+      backdrop-filter: blur(6px);
+    }
+    .product-tile:hover{
+      transform: translateY(-8px);
+      box-shadow: 0 18px 40px rgba(60,40,20,0.18);
+    }
+
+    .product-img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 12px;
+      display: block;
+    }
+    .placeholder {
+      width:100%;
+      height:200px;
+      border-radius:12px;
+      background: linear-gradient(135deg,#f3e6d9,#e7d6c3);
+    }
+
+    .product-info h3{
+      margin:0;
+      font-size:1.02rem;
+      color:var(--navy);
+      font-weight:600;
+    }
+    .product-info p{
+      margin:0.25rem 0;
+      color:var(--muted);
+      font-size:.92rem;
+    }
+    .price{
+      font-weight:700;
+      color:var(--accent);
+      font-size:1.05rem;
+    }
+
+    footer{
+      margin-top:2rem;
+      background:transparent;
+      padding:2rem 1rem;
+      color:var(--muted);
+    }
+    footer .inner{
+      max-width:1100px;
+      margin:0 auto;
+      display:flex;
+      justify-content:space-between;
+      gap:1rem;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+
+    @media (max-width:720px){
+      .hero-card{ padding:1.25rem; gap:1rem; flex-direction:column; align-items:flex-start }
+      .product-info{ flex-direction:column; align-items:stretch; gap:.6rem }
+      .hero h1{ font-size:1.6rem }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-inner">
+      <div class="brand">
+        <div class="logo-mark">C</div>
+        <div>
+          <div style="font-size:0.95rem">Commerce</div>
+          <div style="font-size:0.78rem; color:rgba(255,255,255,0.85)">Curated goods • trusted</div>
+        </div>
+      </div>
+      <nav class="nav-actions">
+        <a class="cta" href="/collections/">Collections</a>
+        <a class="cta" href="/about/">About</a>
+        <a class="cta" href="/admin/">Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="hero" aria-labelledby="hero-heading">
+    <div class="hero-card">
+      <div class="hero-left">
+        <h1 id="hero-heading">Refined goods. Thoughtfully sourced.</h1>
+        <p class="lead">Discover a small curated selection — premium quality, clean design and reliable shipping. Browse by collection or search for what you need.</p>
+        <div class="search-cta">
+          <form class="search" action="/search/" method="get" style="width:100%;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="opacity:.7"><path d="M21 21l-4.35-4.35" stroke="#3d2b1f" stroke-width="1.4" stroke-linecap="round"/></svg>
+            <input type="search" name="q" placeholder="Search products, e.g. 'ceramic mug'">
+            <button class="btn-primary" type="submit">Search</button>
+          </form>
+        </div>
+      </div>
+      <div style="flex:0 0 280px; display:flex; align-items:center; justify-content:center">
+        <div style="width:220px; height:120px; border-radius:12px; background:linear-gradient(135deg,var(--accent), #e7c8a0); box-shadow: 0 12px 30px rgba(200,150,100,0.2); display:flex; align-items:center; justify-content:center; color:white; font-weight:700; font-family:'Playfair Display', serif; font-size:1.3rem;">New Arrivals</div>
+      </div>
+    </div>
+  </main>
+
+  <section class="container" aria-labelledby="products-title">
+    <div class="section-title">
+      <h2 id="products-title">Available Items</h2>
+      <div class="muted">Handpicked selection — updated regularly</div>
+    </div>
+
+    <div class="product-grid">
+      {% for item in items %}
+        <article class="product-tile">
+          {% if item.image %}
+            <img src="{{ item.image.url }}" alt="{{ item.name }}" class="product-img">
+          {% else %}
+            <div class="placeholder"></div>
+          {% endif %}
+          <div class="product-info">
+            <h3>{{ item.name }}</h3>
+            <p>{{ item.description|truncatechars:80 }}</p>
+            <div class="price">${{ item.price }}</div>
+          </div>
+        </article>
+      {% empty %}
+        <p>No items available.</p>
+      {% endfor %}
+    </div>
+  </section>
+
+  <footer>
+    <div class="inner">
+      <div>© 2025 Commerce. All rights reserved.</div>
+      <div>Built with care • Shipping across the country</div>
+    </div>
+  </footer>
+
+</body>
+</html>

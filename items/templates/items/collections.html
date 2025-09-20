@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Collections - Commerce</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #fdf6e3, #fff);
+      color: #3e2723;
+    }
+
+    header {
+      background: linear-gradient(90deg, #d7ccc8, #f5f5dc);
+      color: #3e2723;
+      padding: 2rem;
+      text-align: center;
+      border-bottom: 2px solid #c8b7a6;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2.5rem;
+      letter-spacing: 1px;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 3rem auto;
+      padding: 0 1rem;
+    }
+
+    h2 {
+      text-align: center;
+      font-size: 2rem;
+      margin-bottom: 2rem;
+      color: #6d4c41;
+      position: relative;
+    }
+
+    h2::after {
+      content: '';
+      display: block;
+      width: 80px;
+      height: 4px;
+      background: #a1887f;
+      margin: 0.5rem auto 0;
+      border-radius: 2px;
+    }
+
+    .collections-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 2rem;
+    }
+
+    .collection-card {
+      background: #fffdf7;
+      border-radius: 14px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+      text-align: center;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .collection-card:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.12);
+    }
+
+    .collection-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .collection-card h3 {
+      margin: 1rem 0 0.5rem;
+      font-size: 1.6rem;
+      color: #6d4c41;
+    }
+
+    .collection-card p {
+      margin: 0 0 1.2rem;
+      color: #5d4037;
+      font-size: 1rem;
+      padding: 0 1rem;
+    }
+
+    footer {
+      text-align: center;
+      background: #d7ccc8;
+      color: #3e2723;
+      padding: 1.5rem;
+      margin-top: 4rem;
+      border-top: 2px solid #c8b7a6;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Our Collections</h1>
+  </header>
+
+  <div class="container">
+    <h2>Browse Categories</h2>
+    <div class="collections-grid">
+      <div class="collection-card">
+        <img src="https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?auto=format&fit=crop&w=800&q=60" alt="Electronics">
+        <h3>Electronics</h3>
+        <p>Phones, gadgets, and accessories</p>
+      </div>
+      <div class="collection-card">
+        <img src="https://images.unsplash.com/photo-1503341455253-b2e723bb3dbb?auto=format&fit=crop&w=800&q=60" alt="Fashion">
+        <h3>Fashion</h3>
+        <p>Clothes, shoes, and more</p>
+      </div>
+      <div class="collection-card">
+        <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=800&q=60" alt="Home & Living">
+        <h3>Home & Living</h3>
+        <p>Everything for your home</p>
+      </div>
+      <div class="collection-card">
+        <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=800&q=60" alt="Books">
+        <h3>Books</h3>
+        <p>Discover new stories and knowledge</p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 Commerce. All rights reserved.</p>
+  </footer>
+</body>
+</html>
